@@ -352,6 +352,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px;lette
 .l5r b,.l5r em{font-family:var(--display);font-style:italic;font-weight:900;font-size:24px;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}.l5r em{color:var(--gold);min-width:44px}
 .l5 small{color:var(--muted);font-size:14px}.ngrp .tw{overflow-x:auto}.ngrp .stand{width:100%;border-collapse:collapse}
 .s5r{margin-top:6px;font-family:var(--display);font-style:italic;font-weight:900;font-size:20px;color:var(--gold)}.s5r.on{color:var(--down)}
+.h5{display:flex;gap:12px;align-items:center;margin:14px 0 12px}.h5 img{height:52px;border-radius:10px}.h5 h2{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(21px,6vw,30px);line-height:1.05}.h5 h2 span{color:var(--gold)}.h5 p{color:var(--muted);font-size:15px}
+.t5subs{gap:5px;scrollbar-width:none;overflow-y:hidden}.t5subs::-webkit-scrollbar{display:none}.t5subs .subtab{font-size:14px;padding:10px 8px;letter-spacing:0;flex:1 0 auto;white-space:nowrap}.t5subs .subtab[aria-pressed="true"]{background:var(--gold);color:#111}.t5subs .dot{display:inline-block;margin-right:6px}
+.m5.lv{border-color:var(--gold)}.m5 .hd .on{color:var(--down);font-weight:800}.m5s{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;text-transform:uppercase;line-height:1.3;padding:2px 0}.m5s>span{min-width:0}.m5s a{color:inherit;text-decoration:none}.m5s b{font-family:var(--display);font-size:18px}.m5s.w{color:var(--gold)}
+.grp .tw{overflow-x:auto}.grp .stand td[style]{font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.15}.grp .stand a{color:inherit;text-decoration:none}.sc.lv5 .b{color:var(--down)}.bm.lvb{border-color:var(--down)}
+.ch5{border:2px solid var(--gold);border-radius:16px;background:var(--gold-soft);padding:16px;text-align:center;margin-bottom:12px}.ch5 small{display:block;color:var(--muted);font-size:15px}.ch5 b{font-family:var(--display);font-style:italic;font-weight:900;font-size:24px;color:var(--gold)}.bm a,.ch5 a,.l5r a{color:inherit;text-decoration:none}
+.v5 .cd{margin-bottom:6px}.v5 .ms,.v5 .sm,.v5 .l5s>*{min-width:0}.v5 .slot .ms{grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.v5 .slot .ms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 
 <div class="wrap">
@@ -440,7 +446,7 @@ function standings(g){
     if (!s || s.a === s.b) return 0; const xWon = (PAIRS[k][0]===x.i) ? s.a > s.b : s.b > s.a; return xWon ? -1 : 1; };
   return teams.sort((x, y) => (y.w - x.w) || ((y.gf-y.ga) - (x.gf-x.ga)) || h2h(x, y) || (y.gf - x.gf) || (x.i - y.i));
 }
-let sub = "groups";
+let sub = "groups", sub5 = "";
 const ROUNDS = {
   R16: {name: "Round of 16", n: 8, pool: w => Object.keys(EV.groups).map(g => posKey(g, w === "t1" ? 1 : 2)).filter(Boolean),
         ph: () => ["A group winner", "A group runner-up"], note: "Draw · each group winner vs a runner-up from another group"},
@@ -692,7 +698,6 @@ function live(){ const l = all(m => m.status === "live").sort((a, b) => a.court 
   return (l.length ? `<div class="sh" id="t5-live"><h3>LIVE <span>NOW</span></h3><small>Updates by itself</small></div><div class="l5s">${l.map(card).join("")}</div>` : "") + (ko.length ? `<div class="sh"><h3>KNOCKOUT <span>RESULTS</span></h3></div><div class="l5s">${ko.map(card).join("")}</div>` : ""); }
 /* Order: wins, net games, head to head when exactly two teams are level, games won. */
 function table(g){ const T = DATA.next.groups[g].map((t, i) => ({i, p:0, w:0, l:0, f:0, a:0})), done = all(m => m.status === "done" && m.id.startsWith(g + "-")).map(S).filter(s => s.over);
-  if (!done.length) return "";
   const beat = {};
   for (const s of done) { const [x, y] = s.k.map(k => T[+k.split(":")[1]]), [a, b] = s.sets[0]; x.p++; y.p++; x.f += a; x.a += b; y.f += b; y.a += a; (a > b ? x : y).w++; (a > b ? y : x).l++; beat[a > b ? x.i + ">" + y.i : y.i + ">" + x.i] = 1; }
   const lv = (x, y) => x.w === y.w && x.f - x.a === y.f - y.a;
@@ -703,37 +708,51 @@ function tag(o){ const m = R[gid(o.g, o.a, o.b)]; if (!m || m.status === "void")
 async function poll(){ if (busy || document.hidden || !DATA.next) return; busy = true;
   try { const q = await fetch(`https://fddynrnaaplsncnsguvs.supabase.co/rest/v1/matches?select=id,t,log,status,first,sv,court,o,rev&order=rev&rev=gt.${last}`, {headers:{apikey:"sb_publishable_iZEi-oTUeX1-Xesr2vIVVA_p_n5yVRM"}, cache:"no-store"});
     if (q.ok) { const l = await q.json(); for (const m of l) { if (st(m.id) === "GR" || (m.t && m.t.every(k => { const [g, i] = k.split(":"); return DATA.next.groups[g] && DATA.next.groups[g][+i]; }))) R[m.id] = m; last = Math.max(last, m.rev); }
-      if (l.length && tab === "next") render(); } } catch (e) {}
+      if (l.length && tab === "next") { const b = document.querySelector(".bwrap"), x = b ? b.scrollLeft : 0; render(); const c = document.querySelector(".bwrap"); if (c) c.scrollLeft = x; } } } catch (e) {}
   busy = false; }
-return {live, table, tag, start(){ poll(); setInterval(poll, 5000); document.addEventListener("visibilitychange", poll); }};
+return {R, S, st, nm, card, gid, table, start(){ poll(); setInterval(poll, 5000); document.addEventListener("visibilitychange", poll); }};
 })();
 function nxParts(){ const ms = new Date(DATA.next.start) - Date.now(); if (!(ms > 0)) return null;
   const t = Math.floor(ms / 1000); return [Math.floor(t / 86400), Math.floor(t % 86400 / 3600), Math.floor(t % 3600 / 60), t % 60]; }
 function nextView(){
-  const N = DATA.next, p = nxParts();
+  const N = DATA.next, p = nxParts(), S = N.schedule || [], R = T5.R, on = m => m && m.status !== "void";
   const u = (v, l) => `<div class="u"><b data-c5="${l}">${String(v).padStart(2, "0")}</b><span>${l}</span></div>`;
-  const cd = p ? `<div class="cd" id="cd5"><div class="lb">Starts in<b>Thursday 3 December · ${esc(N.time)}</b></div><div class="clk">${u(p[0],"days")}${u(p[1],"hrs")}${u(p[2],"min")}${u(p[3],"sec")}</div></div>`
-               : `<div class="cd live"><div class="lb">${esc(N.title)}<b>Tournament is on</b></div><div class="clk">● LIVE</div></div>`;
-  const pav = x => { const pp = x.pid !== null && x.pid !== undefined ? byId[x.pid] : null;
-    return pp && pp.photo ? `<img class="av" src="${pp.photo}" alt="">` : `<div class="av none">${x.tba ? "?" : esc(initials(x.n))}</div>`; };
-  const nm = x => x.tba ? `<span class="tba">TBA</span>` : `<span>${pl(x)}</span>`;
-  const trow = (t, i) => `<div class="srow"><span class="sd">${i + 1}</span><span class="avs">${t.players.map(pav).join("")}</span><span class="snm">${t.players.map(nm).join("")}</span><span class="spts">${t.pts}<small>PTS</small></span></div>`;
-  const nTeams = Object.values(N.groups).reduce((a, g) => a + g.length, 0);
-  const grps = Object.entries(N.groups).map(([g, ts]) => `<section class="ngrp" id="t5g-${g}"><h3>GROUP ${g}<small>${ts.length} teams</small></h3>${T5.table(g) || `<div class="seeds">${ts.map(trow).join("")}</div>`}</section>`).join("");
-  const hm = t => { const [h, m] = t.split(":").map(Number); return [`${h % 12 || 12}:${String(m).padStart(2, "0")}`, h % 24 < 12 ? "AM" : "PM"]; };
-  const S = N.schedule || [], times = [...new Set(S.map(o => o.time))];
-  const tmn = (g, i) => N.groups[g][i].players.map(pl).join(" / ");
-  const sched = times.map(t => { const [a, b] = hm(t); return `<div class="slot"><div class="tt">${a}<small>${b}</small></div><div class="ms">${S.filter(o => o.time === t).map(o => `<div class="sm s5"><div class="hd"><span>Court ${o.court}</span><b>Group ${o.g}</b></div><div>${tmn(o.g, o.a)}</div><i>vs</i><div>${tmn(o.g, o.b)}</div>${T5.tag(o)}</div>`).join("")}</div></div>`; }).join("");
-  return `<section class="nx"><div class="lg"><img src="${N.logo}" alt="Vexaro Padel Academy"><div class="hs">Hosted at<b>VEXARO</b>Padel Academy</div></div>
-    <div class="kk">${esc(N.kicker)} · ${esc(N.tid)}</div><h2>5TH TOURNAMENT <span>2026</span></h2>
-    <div class="info"><div><span>Date</span><b>Thu 3 – Fri 4</b><small>December 2026</small></div><div><span>Time</span><b>${esc(N.time)}</b><small>first match · Thursday</small></div>
-      <a class="wide" href="${N.map}" target="_blank" rel="noopener"><span>Location</span><b>${esc(N.venue)}</b><small>${esc(N.area)}</small><div class="mp">OPEN IN MAPS ↗</div></a>
-      <div><span>Courts</span><b>${N.courts} padel courts</b></div><div><span>Level</span><b>${esc(N.level)}</b></div></div>${cd}</section>
-    ${T5.live()}
-    ${N.rules ? `<div class="sh"><h3>TOURNAMENT <span>RULES</span></h3></div><div class="rules">${N.rules.map(([h, t], i) => `<div class="rl"><span class="rn">${i + 1}</span><div><b>${esc(h)}</b><p>${esc(t)}</p></div></div>`).join("")}</div>` : ""}
-    <div class="sh"><h3>THE <span>GROUPS</span></h3><small>${nTeams} teams · 2026 ranking points</small></div>
-    <div class="ngrps">${grps}</div>
-    ${S.length ? `<div class="sh" id="t5-schedule"><h3>MATCH <span>SCHEDULE</span></h3><small>Thursday · ${S.length} matches</small></div>${sched}` : ""}`;
+  const cd = p ? `<div class="cd" id="cd5"><div class="lb">Starts in<b>Thursday 3 December · ${esc(N.time)}</b></div><div class="clk">${u(p[0],"days")}${u(p[1],"hrs")}${u(p[2],"min")}${u(p[3],"sec")}</div></div>` : "";
+  const hm = t => { const [x, m] = t.split(":").map(Number); return [`${x % 12 || 12}:${String(m).padStart(2, "0")}`, x % 24 < 12 ? "AM" : "PM"]; };
+  const id = o => T5.gid(o.g, o.a, o.b), all = Object.values(R).filter(on), live = all.filter(m => m.status === "live").sort((a, b) => a.court - b.court);
+  if (!sub5) sub5 = p ? "schedule" : "live";
+  const subs = [["live", "Live"], ["schedule", "Schedule"], ["groups", "Group Stage"], ["finals", "Finals"], ["info", "Info"]];
+  const sh = (a, b, c) => `<div class="sh"><h3>${a} <span>${b}</span></h3><small>${c || ""}</small></div>`;
+  const mrow = (o, w) => { const m = R[id(o)], ok = on(m), s = ok ? T5.S(m) : null, x = s ? (s.over ? s.sets[0] : s.g) : null, v = x ? (o.a > o.b ? [x[1], x[0]] : x) : null, win = s && s.over && m.status === "done" ? (v[0] > v[1] ? 0 : 1) : -1, lv = ok && m.status === "live";
+    const side = (k, n) => `<div class="m5s ${win === n ? "w" : ""}"><span>${T5.nm(o.g + ":" + k)}</span>${v ? `<b>${v[n]}</b>` : ""}</div>`;
+    return `<div class="sm m5 ${lv ? "lv" : ""}"><div class="hd"><span>Court <b>${ok ? m.court : o.court}</b>${w ? ` · Group <b>${o.g}</b>` : ` · ${hm(o.time).join(" ")}`}</span><span class="${lv ? "on" : win >= 0 ? "done" : ""}">${lv ? "● Live" : ok && m.status === "fix" ? "Under review" : win >= 0 ? "Final" : "Upcoming"}</span></div>${side(o.a, 0)}${side(o.b, 1)}</div>`; };
+  let body;
+  if (sub5 === "live") {
+    const next = [1, 2, 3].map(c => S.find(o => o.court === c && !on(R[id(o)]))).filter(Boolean), last = all.filter(m => m.status === "done").sort((a, b) => b.rev - a.rev).slice(0, 6);
+    body = cd + sh("LIVE", "NOW", live.length ? "Updates by itself" : "") + (live.length ? `<div class="l5s">${live.map(T5.card).join("")}</div>` : `<div class="note">No match on court right now.</div>`)
+      + (next.length ? sh("UP", "NEXT", "By the schedule") + `<div class="l5s">${next.map(o => mrow(o, 0)).join("")}</div>` : "") + (last.length ? sh("LATEST", "RESULTS") + `<div class="l5s">${last.map(T5.card).join("")}</div>` : "");
+  } else if (sub5 === "schedule") {
+    const done = S.filter(o => on(R[id(o)]) && R[id(o)].status === "done").length;
+    body = cd + sh("MATCH", "SCHEDULE", `Thursday · ${done}/${S.length} played`) + [...new Set(S.map(o => o.time))].map(t => { const [a, b] = hm(t); return `<div class="slot"><div class="tt">${a}<small>${b}</small></div><div class="ms">${S.filter(o => o.time === t).map(o => mrow(o, 1)).join("")}</div></div>`; }).join("");
+  } else if (sub5 === "groups") {
+    body = `<div class="groups">${Object.keys(N.groups).map(g => { const ms = S.filter(o => o.g === g), done = ms.filter(o => on(R[id(o)]) && R[id(o)].status === "done").length;
+      return `<section class="grp" id="t5g-${g}"><h3>GROUP ${g}<small>${done}/${ms.length} played</small></h3>${T5.table(g)}<div class="mts">${ms.map(o => { const m = R[id(o)], s = on(m) ? T5.S(m) : null, x = s ? (s.over ? s.sets[0] : s.g) : null, v = x ? (o.a > o.b ? [x[1], x[0]] : x) : ["–", "–"], f = s && s.over && m.status === "done";
+        return `<div class="mt"><span class="${f && v[0] > v[1] ? "w" : ""}">${T5.nm(g + ":" + o.a)}</span><span class="sc ${on(m) && m.status === "live" ? "lv5" : ""}"><span class="b ${x ? "" : "pend"}">${v[0]}</span><span class="b ${x ? "" : "pend"}">${v[1]}</span></span><span class="r ${f && v[1] > v[0] ? "w" : ""}">${T5.nm(g + ":" + o.b)}</span></div>`; }).join("")}</div></section>`; }).join("")}</div>`;
+  } else if (sub5 === "finals") {
+    const win = k => { const m = R[k]; if (!on(m) || m.status !== "done") return ""; const s = T5.S(m); return s.over ? s.k[s.w[0] > s.w[1] ? 0 : 1] : ""; };
+    /* The draw is open: a match hangs under the one its winner went to; the rest fill the free places in order. */
+    const feed = (ups, pre, n) => { const free = Array.from({length:n}, (_, i) => pre + "-" + (i + 1)), out = ups.map(k => [0, 1].map(i => { const t = on(R[k]) && R[k].t ? R[k].t[i] : "", f = t && free.find(x => win(x) === t); if (f) free.splice(free.indexOf(f), 1); return f || ""; })); return out.map(a => a.map(x => x || free.shift())); };
+    const sf = feed(["FIN-1"], "SF", 2)[0], qf = feed(sf, "QF", 4);
+    const bm = k => { const m = R[k], ok = on(m), s = ok ? T5.S(m) : null, w = win(k), lv = ok && m.status === "live";
+      const row = i => { const t = ok ? m.t[i] : ""; return `<div class="br ${w ? (w === t ? "w" : "l") : ""}"><span class="n">${t ? T5.nm(t) : "TBD"}</span><span class="ss">${s ? [...s.sets.map(x => x[i]), ...(s.over ? [] : [s.stb ? s.p[i] : s.g[i]])].map(x => `<i>${x}</i>`).join("") : "<i>–</i>"}</span></div>`; };
+      return `<div class="bm ${lv ? "lvb" : ""}">${row(0)}${row(1)}</div>`; };
+    const col = (g, f) => `<div class="bcol ${f || ""}">${g.map(a => `<div class="bgrp ${a.length === 2 ? "two" : ""}">${a.map(bm).join("")}</div>`).join("")}</div>`, ch = win("FIN-1"), kl = live.filter(m => T5.st(m.id) !== "GR");
+    body = (ch ? `<div class="ch5"><small>Champions</small><b>${T5.nm(ch)}</b></div>` : "") + (kl.length ? sh("LIVE", "NOW") + `<div class="l5s">${kl.map(T5.card).join("")}</div>` : "") + sh("THE", "FINALS", "Swipe to see the final")
+      + `<div class="bwrap"><div class="bhead" style="--n:3"><div>Quarter-finals</div><div>Semi-finals</div><div>Final</div></div><div class="brk" style="--n:3;--h:400px">${col(qf)}${col([sf])}${col([["FIN-1"]], "fin")}</div></div>`;
+  } else body = cd + `<div class="info"><div><span>Date</span><b>Thu 3 – Fri 4</b><small>December 2026</small></div><div><span>Time</span><b>${esc(N.time)}</b><small>first match · Thursday</small></div><a class="wide" href="${N.map}" target="_blank" rel="noopener"><span>Location</span><b>${esc(N.venue)}</b><small>${esc(N.area)}</small><div class="mp">OPEN IN MAPS ↗</div></a><div><span>Courts</span><b>${N.courts} padel courts</b></div><div><span>Level</span><b>${esc(N.level)}</b></div></div>`
+    + (N.rules ? sh("TOURNAMENT", "RULES") + `<div class="rules">${N.rules.map(([a, t], i) => `<div class="rl"><span class="rn">${i + 1}</span><div><b>${esc(a)}</b><p>${esc(t)}</p></div></div>`).join("")}</div>` : "");
+  return `<div class="h5"><img src="${N.logo}" alt="Vexaro Padel Academy"><div><h2>5TH TOURNAMENT <span>2026</span></h2><p>Vexaro · Thu 3 – Fri 4 December</p></div></div>
+    <div class="subtabs t5subs">${subs.map(([k, l]) => `<button class="subtab" data-sub5="${k}" aria-pressed="${sub5 === k}">${k === "live" && live.length ? '<i class="dot"></i>' : ""}${l}</button>`).join("")}</div><div class="v5 ${sub5 === "info" ? "nx5" : ""}">${body}</div>`;
 }
 setInterval(() => { const el = document.getElementById("cd5"); if (!el) return; const p = nxParts(); if (!p) { render(); return; }
   ["days","hrs","min","sec"].forEach((l, i) => { const b = el.querySelector(`[data-c5="${l}"]`); if (b) b.textContent = String(p[i]).padStart(2, "0"); }); }, 1000);
@@ -816,6 +835,7 @@ function closePlayer(){ document.getElementById("sheet").hidden = true; try { hi
 document.addEventListener("click", e => { const sv = e.target.closest("[data-save]"); if (sv) { saveScore(sv.dataset.save); return; }
   const pst = e.target.closest("[data-poster]"); if (pst) { share({title: "Power Padel schedule", text: `Power Padel ${EV.title} · match schedule`, hash: "", imgUrl: pst.dataset.poster, imgName: pst.dataset.poster}); return; }
   const ks = e.target.closest("[data-kosave]"); if (ks) { saveKo(ks.dataset.kosave); return; }
+  const s5 = e.target.closest("[data-sub5]"); if (s5) { sub5 = s5.dataset.sub5; render(); return; }
   const sb = e.target.closest("[data-sub]"); if (sb) { sub = sb.dataset.sub; render(); return; }
   if (e.target.closest("#rkshare")) { const md = ["🥇","🥈","🥉"];
     share({title: "Power Padel ranking 2026", text: `🏆 Power Padel 2026 live ranking — ${DATA.updated}\n\n` + P.map(p => `${md[p.rank-1] || p.rank + "."} ${p.name} — ${p.pts} pts${p.move > 0 ? " ▲" + p.move : p.move < 0 ? " ▼" + (-p.move) : p.move === null ? " 🆕" : ""}`).join("\n"), hash: "rank"}); return; }
@@ -861,6 +881,7 @@ function openFromHash(){
   let m;
   if (h === "rank") { tab = "rank"; render(); }
   else if (h === "t5" && DATA.next) { tab = "next"; render(); }
+  else if ((m = /^t5-(live|schedule|groups|finals|info)$/.exec(h)) && DATA.next) { tab = "next"; sub5 = m[1]; render(); }
   else if (h === "t4") { tab = "live"; render(); }
   else if ((m = /^p-([a-z0-9-]+)$/.exec(h)) && bySlug[m[1]]) openPlayer(bySlug[m[1]].id);
   else if ((m = /^p(\d+)$/.exec(h)) && byId[m[1]]) openPlayer(+m[1]);
