@@ -159,7 +159,7 @@ function replay(d, m){
   s.canSwap = s.sets.length > 0 && (s.stb ? s.p[0] + s.p[1] === 0 : !s.tb && s.g[0] + s.g[1] < 2);
   s.res = s.sets.map(x => x.join('–')).join(', ');
   s.txt = t => { const a = s.p[t], b = s.p[1 - t]; if (long) return String(a); if (a >= 3 && b >= 3) return a > b ? 'AD' : '40'; return ['0','15','30','40'][a]; };
-  s.note = s.over ? 'Match finished' : s.stb ? 'Super tiebreak to 10, win by 2' : s.tb ? 'Tiebreak to 7, win by 2' : s.dec ? 'Deciding point' : eq() ? 'Deuce ' + (s.p[0] - 2) : (R.sets > 1 ? 'Set ' + (s.sets.length + 1) + ', game ' : 'Game ') + (s.g[0] + s.g[1] + 1);
+  s.note = s.over ? 'Match finished' : s.stb ? 'Super tiebreak to 10, open deuce' : s.tb ? 'Tiebreak to 7, open deuce' : s.dec ? 'Deciding point' : eq() ? 'Deuce ' + (s.p[0] - 2) : (R.sets > 1 ? 'Set ' + (s.sets.length + 1) + ', game ' : 'Game ') + (s.g[0] + s.g[1] + 1);
   return s;
 }
 /* Storage: points are applied here at once, queued on this phone and retried until the server has them. */
@@ -238,7 +238,7 @@ function list(){
     return `<button class="mt" data-m="${m.id}"><span class="row"><span>${m.st !== 'GR' ? `<span class="v">${m.n}</span><br>` : ''}${m.st === 'GR' || d ? `${esc(team(m, 0))}<br>${esc(team(m, 1))}` : 'Choose the teams'}</span>${d ? `<span class="v">${d.status === 'live' ? (d.dev ? 'Live' : 'Needs referee') + '<br>court ' + courtOf(m) : d.status === 'fix' ? 'Being corrected' : replay(d, m).res}</span>` : ''}</span></button>`; };
   const fin = m => docs[m.id] && docs[m.id].status === 'done', S = M.filter(m => m.st === stage), done = S.filter(fin);
   return `<div class="play"><div class="row" style="margin-top:10px"><span>Referee: <b class="v">${esc(me.name)}</b></span><button data-x="out" style="flex:none">Change</button></div><h1>Choose the court</h1><div class="apps">${[1,2,3].map(c => `<button class="app ${c === court ? 'on' : ''}" data-c="${c}" aria-pressed="${c === court}"><span class="ic" aria-hidden="true"><i></i><span>${c}</span></span><b>Court ${c}</b><span class="mute">${liveOn(c) ? 'Live' : 'Free'}</span></button>`).join('')}</div>
-  <h1>Choose any match</h1><div class="stg">${Object.keys(ST).map(k => `<button data-g="${k}" class="${k === stage ? 'on' : ''}" aria-pressed="${k === stage}">${ST[k].n}</button>`).join('')}</div><p>${ST[stage].rule}</p><div class="err" role="alert">${esc(err)}</div>
+  <h1>Choose any match</h1><div class="stg">${Object.keys(ST).map(k => `<button data-g="${k}" class="${k === stage ? 'on' : ''}" aria-pressed="${k === stage}">${ST[k].n}</button>`).join('')}</div><p>${ST[stage].rule}<br><b class="v">Any tiebreak: open deuce, win by 2.</b></p><div class="err" role="alert">${esc(err)}</div>
   ${stage === 'GR' ? Object.keys(G).map(g => { const l = S.filter(m => m.group === g && !fin(m)); return l.length ? `<h2>Group ${g}</h2>${l.map(row).join('')}` : ''; }).join('') : S.filter(m => !fin(m)).map(row).join('')}
   ${done.length ? `<h2>Finished</h2>${done.map(row).join('')}` : ''}<button data-x="adm" style="width:100%;margin-top:18px">Admin page</button></div>`;
 }
