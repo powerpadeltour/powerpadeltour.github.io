@@ -85,6 +85,12 @@ svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:r
 input.pin{font:800 34px/1 Saira,system-ui,sans-serif;text-align:center;letter-spacing:.2em;min-height:72px}
 .lg{border-top:1px solid var(--edge);padding:10px 0}.lg b{font-weight:600}
 .danger{border-color:#ff6b6b;color:#ff9c92}
+.ply{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:start}.ply.wide{grid-template-columns:minmax(0,1fr)}
+.rail{display:grid;gap:10px}.rail button{min-height:80px;padding:6px 2px;font-size:14px;line-height:1.3;border-radius:18px}.rail b{display:block;font:italic 800 24px/1.1 Saira,system-ui,sans-serif;color:var(--volt)}.rail .on b{color:#0b0a08}
+.ply .srv{font-size:27px}.ply .pt{font-size:17px;padding:12px 4px;overflow-wrap:anywhere}.ply .two{gap:8px}
+.clk{font:italic 800 22px/1 Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin-left:8px}
+.cd{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--volt);color:#0b0a08;border-radius:16px;padding:8px 8px 8px 14px;margin-bottom:10px;font-weight:600;line-height:1.2}
+.cd b{display:block;font:italic 800 40px/1 Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}.cd button{background:#0b0a08;color:var(--ink);border-color:#0b0a08}.cd.up{background:#d90f1c;color:#fff}
 </style>
 </head>
 <body>
@@ -93,15 +99,18 @@ input.pin{font:800 34px/1 Saira,system-ui,sans-serif;text-align:center;letter-sp
 <main id="app"></main>
 <script>
 {
-const DATA = {"groups": {"1": [["A.Salah", "Bo2lela (M.Khaled)"], ["Bakry", "Moamer"], ["Qadry", "Mohamed Salah"], ["Saleh", "Abd El Naby"], ["Ibrahim M", "Hashem"]], "2": [["Belal", "Elgendy / Body"], ["Walid", "EL-Nagdy"], ["Khaled El-Shekh", "Mohamed El-Shekh"], ["Gerez", "Mazen"], ["El-Sheikh Ali", "Hendy"]], "3": [["Ibrahim Sadr", "Bahrawi"], ["Boghdady", "Akram"], ["Mousa", "Elithy"], ["Mostafa Bekhit", "Omar Saber"]], "4": [["Sayed Gedo", "El-Gamal"], ["Fouad", "Gemy"], ["Mody Hegab", "Tefa"], ["Fawzy", "Momen"]]}, "matches": [{"id": "1-5", "court": 1, "time": "18:30", "group": "1", "a": 1, "b": 2}, {"id": "2-3", "court": 2, "time": "18:30", "group": "2", "a": 0, "b": 3}, {"id": "2-7", "court": 3, "time": "18:30", "group": "2", "a": 1, "b": 4}, {"id": "1-4", "court": 1, "time": "19:00", "group": "1", "a": 0, "b": 4}, {"id": "2-1", "court": 1, "time": "19:30", "group": "2", "a": 0, "b": 1}, {"id": "3-5", "court": 2, "time": "19:30", "group": "3", "a": 1, "b": 3}, {"id": "4-3", "court": 3, "time": "19:30", "group": "4", "a": 0, "b": 3}, {"id": "1-8", "court": 1, "time": "20:00", "group": "1", "a": 2, "b": 3}, {"id": "2-8", "court": 2, "time": "20:00", "group": "2", "a": 2, "b": 3}, {"id": "4-4", "court": 3, "time": "20:00", "group": "4", "a": 1, "b": 2}, {"id": "1-7", "court": 1, "time": "20:30", "group": "1", "a": 1, "b": 4}, {"id": "2-4", "court": 2, "time": "20:30", "group": "2", "a": 0, "b": 4}, {"id": "3-6", "court": 3, "time": "20:30", "group": "3", "a": 2, "b": 3}, {"id": "1-3", "court": 1, "time": "21:00", "group": "1", "a": 0, "b": 3}, {"id": "2-6", "court": 2, "time": "21:00", "group": "2", "a": 1, "b": 3}, {"id": "4-1", "court": 3, "time": "21:00", "group": "4", "a": 0, "b": 1}, {"id": "3-3", "court": 1, "time": "21:30", "group": "3", "a": 0, "b": 3}, {"id": "3-4", "court": 2, "time": "21:30", "group": "3", "a": 1, "b": 2}, {"id": "4-6", "court": 3, "time": "21:30", "group": "4", "a": 2, "b": 3}, {"id": "1-2", "court": 1, "time": "22:00", "group": "1", "a": 0, "b": 2}, {"id": "1-10", "court": 2, "time": "22:00", "group": "1", "a": 3, "b": 4}, {"id": "2-2", "court": 3, "time": "22:00", "group": "2", "a": 0, "b": 2}, {"id": "2-10", "court": 1, "time": "22:30", "group": "2", "a": 3, "b": 4}, {"id": "3-2", "court": 2, "time": "22:30", "group": "3", "a": 0, "b": 2}, {"id": "4-5", "court": 3, "time": "22:30", "group": "4", "a": 1, "b": 3}, {"id": "1-6", "court": 1, "time": "23:00", "group": "1", "a": 1, "b": 3}, {"id": "1-9", "court": 2, "time": "23:00", "group": "1", "a": 2, "b": 4}, {"id": "2-5", "court": 3, "time": "23:00", "group": "2", "a": 1, "b": 2}, {"id": "4-2", "court": 1, "time": "23:30", "group": "4", "a": 0, "b": 2}, {"id": "1-1", "court": 1, "time": "24:00", "group": "1", "a": 0, "b": 1}, {"id": "2-9", "court": 2, "time": "24:00", "group": "2", "a": 2, "b": 4}, {"id": "3-1", "court": 3, "time": "24:00", "group": "3", "a": 0, "b": 1}]};
+const DATA = {"groups": {"1": [["A.Salah", "Bo2lela (M.Khaled)"], ["Bakry", "Moamer"], ["Qadry", "Mohamed Salah"], ["Omar Yasser", "Abd El Naby"], ["Ibrahim M", "Hashem"]], "2": [["Belal", "Elgendy / Body"], ["Walid", "EL-Nagdy"], ["Khaled El-Shekh", "Mohamed El-Shekh"], ["Gerez", "Mazen"], ["El-Sheikh Ali", "Hendy"]], "3": [["Ibrahim Sadr", "Bahrawi"], ["Boghdady", "Akram"], ["Mousa", "Elithy"], ["Mostafa Bekhit", "Omar Saber"]], "4": [["Sayed Gedo", "El-Gamal"], ["Fouad", "Gemy"], ["Mody Hegab", "Tefa"], ["Fawzy", "Momen"]]}, "matches": [{"id": "1-5", "court": 1, "time": "18:30", "group": "1", "a": 1, "b": 2}, {"id": "2-3", "court": 2, "time": "18:30", "group": "2", "a": 0, "b": 3}, {"id": "2-7", "court": 3, "time": "18:30", "group": "2", "a": 1, "b": 4}, {"id": "2-1", "court": 1, "time": "19:30", "group": "2", "a": 0, "b": 1}, {"id": "3-5", "court": 2, "time": "19:30", "group": "3", "a": 1, "b": 3}, {"id": "4-3", "court": 3, "time": "19:30", "group": "4", "a": 0, "b": 3}, {"id": "1-8", "court": 1, "time": "20:00", "group": "1", "a": 2, "b": 3}, {"id": "2-8", "court": 2, "time": "20:00", "group": "2", "a": 2, "b": 3}, {"id": "4-4", "court": 3, "time": "20:00", "group": "4", "a": 1, "b": 2}, {"id": "1-7", "court": 1, "time": "20:30", "group": "1", "a": 1, "b": 4}, {"id": "2-4", "court": 2, "time": "20:30", "group": "2", "a": 0, "b": 4}, {"id": "3-6", "court": 3, "time": "20:30", "group": "3", "a": 2, "b": 3}, {"id": "2-6", "court": 2, "time": "21:00", "group": "2", "a": 1, "b": 3}, {"id": "4-1", "court": 3, "time": "21:00", "group": "4", "a": 0, "b": 1}, {"id": "3-3", "court": 1, "time": "21:30", "group": "3", "a": 0, "b": 3}, {"id": "3-4", "court": 2, "time": "21:30", "group": "3", "a": 1, "b": 2}, {"id": "4-6", "court": 3, "time": "21:30", "group": "4", "a": 2, "b": 3}, {"id": "1-10", "court": 2, "time": "22:00", "group": "1", "a": 3, "b": 4}, {"id": "2-2", "court": 3, "time": "22:00", "group": "2", "a": 0, "b": 2}, {"id": "2-10", "court": 1, "time": "22:30", "group": "2", "a": 3, "b": 4}, {"id": "3-2", "court": 2, "time": "22:30", "group": "3", "a": 0, "b": 2}, {"id": "4-5", "court": 3, "time": "22:30", "group": "4", "a": 1, "b": 3}, {"id": "1-6", "court": 1, "time": "23:00", "group": "1", "a": 1, "b": 3}, {"id": "1-9", "court": 2, "time": "23:00", "group": "1", "a": 2, "b": 4}, {"id": "2-5", "court": 3, "time": "23:00", "group": "2", "a": 1, "b": 2}, {"id": "4-2", "court": 1, "time": "23:30", "group": "4", "a": 0, "b": 2}, {"id": "2-9", "court": 2, "time": "24:00", "group": "2", "a": 2, "b": 4}, {"id": "3-1", "court": 3, "time": "24:00", "group": "3", "a": 0, "b": 1}], "ko": [{"id": "QF-1", "st": "QF", "n": "Quarter-final 1", "fx": ["2:0", "4:0"]}, {"id": "QF-2", "st": "QF", "n": "Quarter-final 2", "fx": ["1:1", "2:1"]}, {"id": "QF-3", "st": "QF", "n": "Quarter-final 3", "fx": ["4:2", "3:2"]}, {"id": "QF-4", "st": "QF", "n": "Quarter-final 4", "fx": ["3:1", "2:2"]}, {"id": "SF-1", "st": "SF", "n": "Semi-final 1", "from": ["QF-1", "QF-2"]}, {"id": "SF-2", "st": "SF", "n": "Semi-final 2", "from": ["QF-3", "QF-4"]}, {"id": "FIN-1", "st": "FIN", "n": "Final", "from": ["SF-1", "SF-2"]}, {"id": "CQ-1", "st": "CQ", "n": "Comeback quarter-final 1", "fx": ["3:0", "1:4"]}, {"id": "CQ-2", "st": "CQ", "n": "Comeback quarter-final 2", "fx": ["1:3", "3:3"]}, {"id": "CQ-3", "st": "CQ", "n": "Comeback quarter-final 3", "fx": ["4:3", "2:3"]}, {"id": "CQ-4", "st": "CQ", "n": "Comeback quarter-final 4", "fx": ["2:4", "1:2"]}, {"id": "CS-1", "st": "CS", "n": "Comeback semi-final 1", "from": ["CQ-1", "CQ-2"]}, {"id": "CS-2", "st": "CS", "n": "Comeback semi-final 2", "from": ["CQ-3", "CQ-4"]}, {"id": "CF-1", "st": "CF", "n": "Comeback final", "from": ["CS-1", "CS-2"]}]};
 /* dz = deuces played with advantage before the deciding point. tb = games each when the set goes to a tiebreak. */
 const ST = {
  GR:{n:'Groups', games:6, sets:1, dz:1, rule:'1 set to 6, tiebreak at 5–5. One deuce, then a deciding point.'},
  QF:{n:'Quarter', games:4, sets:2, dz:2, count:4, rule:'2 sets to 4, super tiebreak to 10. Two deuces, then a deciding point.'},
  SF:{n:'Semi', games:4, sets:2, dz:Infinity, count:2, prev:'QF', rule:'2 sets to 4, super tiebreak to 10. Open deuce, the referee can call the deciding point.'},
- FIN:{n:'Final', games:6, sets:2, dz:Infinity, count:1, prev:'SF', rule:'2 sets to 6, super tiebreak to 10. Open deuce, the referee can call the deciding point.'}};
+ FIN:{n:'Final', games:6, sets:2, dz:Infinity, count:1, prev:'SF', rule:'2 sets to 6, super tiebreak to 10. Open deuce, the referee can call the deciding point.'},
+ CQ:{n:'CB Quarter', games:6, sets:1, dz:1, count:4, rule:'Comeback Cup. 1 set to 6, tiebreak at 5–5. One deuce, then a deciding point.'},
+ CS:{n:'CB Semi', games:6, sets:1, dz:1, count:2, prev:'CQ', rule:'Comeback Cup. 1 set to 6, tiebreak at 5–5. One deuce, then a deciding point.'},
+ CF:{n:'CB Final', games:6, sets:1, dz:1, count:1, prev:'CS', rule:'Comeback Cup. 1 set to 6, tiebreak at 5–5. One deuce, then a deciding point.'}};
 const G = DATA.groups, M = DATA.matches.map(m => ({...m, st:'GR'}));
-for (const k of ['QF','SF','FIN']) for (let i = 1; i <= ST[k].count; i++) M.push({id:k + '-' + i, st:k, court:0, n:k === 'FIN' ? 'Final' : (k === 'QF' ? 'Quarter-final ' : 'Semi-final ') + i});
+for (const k of DATA.ko) M.push({...k, court:0});
 const TEAMS = Object.keys(G).flatMap(g => G[g].map((p, i) => g + ':' + i));
 const tname = k => { const [g, i] = k.split(':'); return G[g][i].join(' / '); };
 const BY = Object.fromEntries(M.map(m => [m.id, m]));
@@ -115,7 +124,10 @@ const jget = k => { try { return JSON.parse(ls.get(k) || 'null'); } catch (e) { 
 let docs = {}, mode = 'wait', pending = jget('pp-queue') || {}, busy = {}, last = 0, acting = false, adminState = {code:'', log:[]};
 let me = jget('pp-ref'), boss = jget('pp-boss'), setupKey = (/^#setup=([0-9a-f]{32})$/.exec(location.hash) || [])[1] || '';
 if (setupKey || location.hash === '#admin') adm = true;
-const keys = m => m.st === 'GR' ? [m.group + ':' + m.a, m.group + ':' + m.b] : docs[m.id] ? docs[m.id].t : pick;
+/* Knockout teams are fixed: drawn pairs, then the winners of the two matches before. */
+const winOf = id => { const d = docs[id]; if (!d || d.status !== 'done') return ''; const s = replay(d, BY[id]); return s.over ? d.t[s.w[0] > s.w[1] ? 0 : 1] : ''; };
+const fixed = m => m.fx || (m.from && m.from.every(winOf) ? m.from.map(winOf) : null);
+const keys = m => m.st === 'GR' ? [m.group + ':' + m.a, m.group + ':' + m.b] : docs[m.id] ? docs[m.id].t : fixed(m) || pick;
 const players = (m, t) => { const [g, i] = keys(m)[t].split(':'); return G[g][i]; }, team = (m, t) => players(m, t).join(' / ');
 
 /* Day code, referee and log. The server checks the code, the owner of each match and the admin; these copies only explain a refusal early. */
@@ -235,7 +247,7 @@ function admin(){
 }
 function list(){
   const row = m => { const d = docs[m.id];
-    return `<button class="mt" data-m="${m.id}"><span class="row"><span>${m.st !== 'GR' ? `<span class="v">${m.n}</span><br>` : ''}${m.st === 'GR' || d ? `${esc(team(m, 0))}<br>${esc(team(m, 1))}` : 'Choose the teams'}</span>${d ? `<span class="v">${d.status === 'live' ? (d.dev ? 'Live' : 'Needs referee') + '<br>court ' + courtOf(m) : d.status === 'fix' ? 'Being corrected' : replay(d, m).res}</span>` : ''}</span></button>`; };
+    return `<button class="mt" data-m="${m.id}"><span class="row"><span>${m.st !== 'GR' ? `<span class="v">${m.n}</span><br>` : ''}${m.st === 'GR' || d || fixed(m) ? `${esc(team(m, 0))}<br>${esc(team(m, 1))}` : m.from ? m.from.map(i => 'Winner of ' + BY[i].n).join('<br>') : 'Choose the teams'}</span>${d ? `<span class="v">${d.status === 'live' ? (d.dev ? 'Live' : 'Needs referee') + '<br>court ' + courtOf(m) : d.status === 'fix' ? 'Being corrected' : replay(d, m).res}</span>` : ''}</span></button>`; };
   const fin = m => docs[m.id] && docs[m.id].status === 'done', S = M.filter(m => m.st === stage), done = S.filter(fin);
   return `<div class="play"><div class="row" style="margin-top:10px"><span>Referee: <b class="v">${esc(me.name)}</b></span><button data-x="out" style="flex:none">Change</button></div><h1>Choose the court</h1><div class="apps">${[1,2,3].map(c => `<button class="app ${c === court ? 'on' : ''}" data-c="${c}" aria-pressed="${c === court}"><span class="ic" aria-hidden="true"><i></i><span>${c}</span></span><b>Court ${c}</b><span class="mute">${liveOn(c) ? 'Live' : 'Free'}</span></button>`).join('')}</div>
   <h1>Choose any match</h1><div class="stg">${Object.keys(ST).map(k => `<button data-g="${k}" class="${k === stage ? 'on' : ''}" aria-pressed="${k === stage}">${ST[k].n}</button>`).join('')}</div><p>${ST[stage].rule}<br><b class="v">Any tiebreak: open deuce, win by 2.</b></p><div class="err" role="alert">${esc(err)}</div>
@@ -257,20 +269,41 @@ function setup(m){
   return `<div class="play stack"><h1>First server in each team</h1>${[0,1].map(t => `<section class="card"><div class="mute" style="margin-bottom:8px">${esc(team(m, t))}</div><div class="row">${players(m, t).map((p, i) => `<button data-s="${t}${i}" class="${sv[t] === i ? 'on' : ''}" aria-pressed="${sv[t] === i}">${esc(p)}</button>`).join('')}</div></section>`).join('')}
   ${ok ? `<section class="card stack"><div class="mute">Who serves game 1? The rest rotates by itself.</div>${[0,1].map(t => `<button class="go" data-f="${t}">${esc(players(m, t)[sv[t]])} starts</button>`).join('')}</section>` : ''}<div class="err" role="alert">${esc(err)}</div><button data-x="back">Back</button></div>`;
 }
+/* Match clock and three countdowns: kept on this phone only. Times follow the FIP Rules of Padel, Rule 2. */
+let tools = jget('pp-tools') || {}, beeped = '', ac = null;
+const CD = {warm:['Warm-up', 180], brk:['Change ends', 90], med:['Medical', 180]};
+/* Keep the screen on while this phone scores a live match. */
+let wl = null, wlp = false;
+function awake(on){ try { if (on && !wl && !wlp && navigator.wakeLock && !document.hidden) { wlp = true; navigator.wakeLock.request('screen').then(s => { wl = s; wlp = false; s.addEventListener('release', () => { wl = null; }); }).catch(() => { wlp = false; }); } else if (!on && wl) { wl.release(); wl = null; } } catch (e) {} }
+const tl = id => tools[id] || (tools[id] = {}), saveT = () => ls.set('pp-tools', JSON.stringify(tools));
+const mmss = s => { s = Math.max(0, s); const p = x => String(x).padStart(2, '0'), q = Math.floor(s / 60); return q > 59 ? Math.floor(q / 60) + ':' + p(q % 60) + ':' + p(s % 60) : q + ':' + p(s % 60); };
+const clock = id => { const T = tools[id]; return T && T.t0 ? mmss(Math.floor(((T.t1 || Date.now()) - T.t0) / 1000)) : ''; };
+function beep(n){ try { if (navigator.vibrate) navigator.vibrate(n > 1 ? [300, 120, 300, 120, 300] : 150); if (!ac) return; for (let i = 0; i < n; i++) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .35; o.frequency.value = 880; g.gain.value = .25; o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .22); } } catch (e) {} }
+function tick(){
+  const c = $('mclk'); if (c && open) c.textContent = clock(open);
+  const e = $('cd'), x = open && tools[open] && tools[open].cd; if (!e || !x) return;
+  const left = Math.ceil((x.end - Date.now()) / 1000);
+  e.querySelector('b').textContent = left > 0 ? mmss(left) : 'TIME'; e.classList.toggle('up', left <= 0);
+  const k = x.end + (left <= 0 ? 'z' : 'a'); if (left <= 10 && beeped !== k) { beeped = k; if (left > -3) beep(left <= 0 ? 3 : 1); }
+}
+setInterval(tick, 250);
 function play(m, d){
-  const s = replay(d, m), mine = own(d), done = d.status === 'done', can = mine && !done, ko = m.st !== 'GR';
+  const s = replay(d, m), mine = own(d), done = d.status === 'done', can = mine && !done, ko = m.st !== 'GR', T = {...tools[m.id]}, tool = can && !s.over; if (T.cd && !CD[T.cd.k]) delete T.cd;
+  const rb = (k, t) => `<button data-d="${k}" class="${T.cd && T.cd.k === k ? 'on' : ''}"><b>${mmss(CD[k][1])}</b>${t}</button>`;
   const cols = t => s.over ? `<span class="sc">${ko ? s.w[t] : s.g[t]}</span>` : `${ko ? `<span class="gm">${s.w[t]}</span>` : ''}<span class="gm">${s.g[t]}</span><span class="sc">${s.txt(t)}</span>`;
-  return `<div class="play"><section class="board${ko && !s.over ? ' ko' : ''}${s.over ? ' end' : ''}" aria-label="Score"><div class="bl mute"><span>Court ${courtOf(m)}${ko ? ', ' + m.n : ''}</span>${s.over ? `<span>${ko ? 'Sets' : 'Games'}</span>` : `${ko ? '<span>Sets</span>' : ''}<span>Games</span><span>Points</span>`}</div>
+  return `<div class="play"><section class="board${ko && !s.over ? ' ko' : ''}${s.over ? ' end' : ''}" aria-label="Score"><div class="bl mute"><span>Court ${courtOf(m)}${ko ? ', ' + m.n : ''}${T.t0 ? ' <span class="clk" id="mclk"></span>' : ''}</span>${s.over ? `<span>${ko ? 'Sets' : 'Games'}</span>` : `${ko ? '<span>Sets</span>' : ''}<span>Games</span><span>Points</span>`}</div>
   ${[0,1].map(t => `<div class="bl"><span class="${!s.over && s.st === t ? 'v' : ''}">${esc(team(m, t))}</span>${cols(t)}</div>`).join('')}</section>
+  ${tool && T.cd ? `<div class="cd" id="cd" role="timer"><span>${CD[T.cd.k][0]}<b></b></span><button data-x="stop">Stop</button></div>` : ''}
   ${s.dec ? '<div class="red" role="status">Deciding point</div>' : `<div class="nt"><b>${done ? 'Final result' : s.note}</b>${s.res ? ` <span class="mute">${s.res}</span>` : ''}</div>`}
   ${can && s.canCall ? '<button class="red" data-x="call">DECIDE</button>' : ''}
+  <div class="ply ${tool ? '' : 'wide'}"><div>${tool && !T.t0 ? '<button class="go" data-x="t0" style="width:100%;margin-bottom:10px">Start match clock</button>' : ''}
   ${s.over ? '' : `<section class="card" style="margin-bottom:12px"><div class="mute">Serving now${s.dec ? ', receivers choose the side' : ', from the ' + s.side}</div><div class="srv">${esc(players(m, s.st)[s.si])}</div><div class="mute">Next: ${s.next.map(([t, i]) => esc(players(m, t)[i])).join(', ')}</div>${s.ends ? '<div class="ends">Change ends</div>' : ''}${can && s.canSwap ? `<button data-x="swap" style="margin-top:10px">Switch to ${esc(players(m, s.st)[1 - s.si])}</button>` : ''}</section>`}
-  ${can && !s.over ? `<div class="two">${[0,1].map(t => `<button class="pt ${s.st === t ? 's' : ''}" data-p="${t}"><span class="mute">Point to</span>${players(m, t).map(p => `<span>${esc(p)}</span>`).join('')}</button>`).join('')}</div>` : ''}
+  ${can && !s.over ? `<div class="two">${[0,1].map(t => `<button class="pt ${s.st === t ? 's' : ''}" data-p="${t}"><span class="mute">Point to</span>${players(m, t).map(p => `<span>${esc(p)}</span>`).join('')}</button>`).join('')}</div>` : ''}${tool ? '<button data-x="undo" class="undo" style="width:100%;margin-top:10px">↶ Undo last point</button>' : ''}</div>${tool ? `<div class="rail" aria-label="Court timers">${rb('warm', 'Warm-up')}${rb('brk', 'Ends')}${rb('med', 'Medical')}</div>` : ''}</div>
   <div class="err" role="alert">${esc(err)}</div><div class="stack">
   ${!mine && !done ? `${d.dev ? `<p>${esc(d.ref || 'Another referee')} is scoring this match. You can only watch.</p>` : '<p>The admin released this match. It continues from this score.</p><button class="go" data-x="take">Continue scoring</button>'}` : ''}
   ${can && s.over ? `<button class="go" data-x="confirm">Confirm ${s.res}</button>` : ''}
-  ${can ? `<button data-x="undo" class="undo">↶ Undo last point</button>` : ''}
-  ${done ? '<p>Result confirmed. Only the admin can change it.</p>' : ''}
+  ${can && !tool ? `<button data-x="undo" class="undo">↶ Undo last point</button>` : ''}
+  ${s.over && T.t0 ? `<p>Match time ${clock(m.id)}</p>` : ''}${done ? '<p>Result confirmed. Only the admin can change it.</p>' : ''}
   <button data-x="back">Back to matches</button></div></div>`;
 }
 let shown = '';
@@ -281,6 +314,7 @@ function render(){
   if (h === shown) return;
   const keepIn = [...$('app').querySelectorAll('input')].map(i => [i.id, i.value, i === document.activeElement]);
   $('app').innerHTML = h; shown = h;
+  tick(); awake(!!(open && docs[open] && own(docs[open]) && docs[open].status === 'live'));
   for (const [id, v, f] of keepIn) { const i = $(id); if (i) { i.value = v; if (f) i.focus(); } }
   filter();
 }
@@ -292,6 +326,10 @@ $('app').addEventListener('keydown', e => { if (e.key === 'Enter' && ['pin','pw'
 $('app').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || acting) return;
   const x = b.dataset, d = open && docs[open], was = armed; armed = ''; err = '';
+  if (d && own(d) && d.status !== 'done' && (x.d || x.x === 'stop' || x.x === 't0')) { const T = tl(open);
+    if (x.d) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} T.cd = {k:x.d, end:Date.now() + CD[x.d][1] * 1000}; }
+    else { delete T.cd; if (x.x === 't0') T.t0 = Date.now(); }
+    saveT(); }
   if (x.x === 'pin') { const v = $('pin').value.trim(); if (!/^\d{6}$/.test(v)) err = 'The code is 6 digits.'; else act('login', {p_code:v, p_name:'', p_dev:DEV}, null, () => { okCode = v; }); }
   if (x.x === 'setup') act('setup', {p_key:setupKey, p_pass:$('pw').value, p_dev:DEV}, null, asBoss);
   if (x.x === 'pw') act('admin_login', {p_pass:$('pw').value, p_dev:DEV}, null, asBoss);
@@ -310,7 +348,8 @@ $('app').addEventListener('click', e => {
   if (x.m) { const o = liveOn(court);
     if (!docs[x.m] && o) err = `Court ${court} already has match ${o.id} live. Finish it first.`;
     else if (!docs[x.m] && barred(BY[x.m])) err = barred(BY[x.m]);
-    else { open = x.m; pick = []; sv = [null, null]; every = false; scrollTo(0, 0); } }
+    else if (!docs[x.m] && BY[x.m].from && !fixed(BY[x.m])) err = 'Wait until ' + BY[x.m].from.map(i => BY[i].n).join(' and ') + ' are confirmed.';
+    else { open = x.m; pick = !docs[x.m] && fixed(BY[x.m]) ? fixed(BY[x.m]).slice() : []; sv = [null, null]; every = false; scrollTo(0, 0); } }
   if (x.g) stage = x.g;
   if (x.k) pick = pick.includes(x.k) ? pick.filter(k => k !== x.k) : [...pick, x.k];
   if (x.x === 'every') { every = !every; pick = []; }
@@ -319,13 +358,13 @@ $('app').addEventListener('click', e => {
   if (x.f && !sv.includes(null)) { const o = liveOn(court);
     if (docs[open] || o) err = 'A match has just started on this court.';
     else if (barred(BY[open])) err = barred(BY[open]);
-    else act('start', {p_id:open, p_t:BY[open].st === 'GR' ? null : pick.slice(), p_first:+x.f, p_sv:sv.slice(), p_court:court}, me, () => scrollTo(0, 0)); }
+    else act('start', {p_id:open, p_t:BY[open].st === 'GR' ? null : pick.slice(), p_first:+x.f, p_sv:sv.slice(), p_court:court}, me, () => { tools[open] = {}; saveT(); scrollTo(0, 0); }); }
   if (x.p && d) {
     if (d.status === 'done') err = 'This result is confirmed. Only the admin can change it.';
     else if (!own(d)) err = 'This match is locked to another phone.';
     else if (replay(d, BY[open]).over) err = 'The set is finished. Confirm the result or undo.';
-    else if (Date.now() - lastTap > 350) { lastTap = Date.now(); put(open, {...d, log:d.log + x.p, at:Date.now()}); } }
-  if (x.x === 'undo' && d && own(d) && d.status !== 'done') { if (d.log) put(open, {...d, log:d.log.slice(0, -1), at:Date.now()}); else if (d.status === 'live') { if (open in pending) err = 'Wait until everything is sent.'; else { const i = open; act('cancel', {p_id:i}, me, () => { open = null; }); } } }
+    else if (Date.now() - lastTap > 350) { lastTap = Date.now(); { const T = tl(open); if (!T.t0 && !d.log) T.t0 = lastTap; delete T.cd; if (replay({...d, log:d.log + x.p}, BY[open]).over) T.t1 = lastTap; saveT(); } put(open, {...d, log:d.log + x.p, at:Date.now()}); } }
+  if (x.x === 'undo' && d && own(d) && d.status !== 'done') { if (tools[open]) { delete tools[open].t1; saveT(); } if (d.log) put(open, {...d, log:d.log.slice(0, -1), at:Date.now()}); else if (d.status === 'live') { if (open in pending) err = 'Wait until everything is sent.'; else { const i = open; act('cancel', {p_id:i}, me, () => { open = null; }); } } }
   if (x.x === 'swap' && d && own(d)) { const t = replay(d, BY[open]).st; put(open, {...d, sv:d.sv.map((v, i) => i === t ? 1 - v : v), at:Date.now()}); }
   if (x.x === 'confirm' && d && own(d) && replay(d, BY[open]).over) { put(open, {...d, status:'done', at:Date.now()}); open = null; scrollTo(0, 0); }
   if (x.x === 'take' && d && !d.dev && d.status === 'live') { err = barred(BY[open]); if (!err) act('take', {p_id:open}, me); }
